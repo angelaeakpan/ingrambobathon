@@ -1,0 +1,1510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>#IngramBOBathon · Workshop Guide</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap');
+
+  :root {
+    --ibm-blue: #0f62fe;
+    --ibm-blue-dark: #0043ce;
+    --ibm-blue-light: #d0e2ff;
+    --ibm-teal: #007d79;
+    --ibm-cyan: #1192e8;
+    --surface: #f4f4f4;
+    --surface-2: #ffffff;
+    --border: #e0e0e0;
+    --text-primary: #161616;
+    --text-secondary: #525252;
+    --text-helper: #6f6f6f;
+    --green: #198038;
+    --green-light: #defbe6;
+    --yellow: #f1c21b;
+    --yellow-light: #fdf6dd;
+    --purple: #6929c4;
+    --purple-light: #e8daff;
+    --teal-light: #d9fbfb;
+    --orange: #ff6b35;
+    --orange-light: #fff2ec;
+    --tag-bg: #e8daff;
+    --tag-text: #491d8b;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'IBM Plex Sans', sans-serif;
+    background: var(--surface);
+    color: var(--text-primary);
+    line-height: 1.5;
+  }
+
+  /* NAV */
+  nav {
+    background: #fff;
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 48px;
+  }
+  .nav-brand {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--ibm-blue);
+    letter-spacing: 0.02em;
+    text-decoration: none;
+  }
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+  .nav-links a {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.15s;
+  }
+  .nav-links a:hover { color: var(--ibm-blue); }
+
+  /* HERO */
+  .hero {
+    background: linear-gradient(135deg, #001141 0%, #0043ce 60%, #0f62fe 100%);
+    padding: 5rem 2rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 80% 50%, rgba(15,98,254,0.35) 0%, transparent 60%);
+  }
+  .hero-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    position: relative;
+  }
+  .hero-eyebrow {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.6);
+    margin-bottom: 1rem;
+  }
+  .hero h1 {
+    font-size: clamp(2.2rem, 5vw, 3.5rem);
+    font-weight: 300;
+    color: #fff;
+    line-height: 1.15;
+    margin-bottom: 1.25rem;
+  }
+  .hero h1 strong {
+    font-weight: 700;
+    color: var(--yellow);
+  }
+  .hero-sub {
+    font-size: 1.1rem;
+    color: rgba(255,255,255,0.75);
+    max-width: 520px;
+    line-height: 1.6;
+    margin-bottom: 2rem;
+  }
+  .hero-stats {
+    display: flex;
+    gap: 2.5rem;
+    flex-wrap: wrap;
+  }
+  .hero-stat {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+  .hero-stat-num {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #fff;
+    line-height: 1;
+  }
+  .hero-stat-label {
+    font-size: 0.75rem;
+    color: rgba(255,255,255,0.55);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  /* SECTIONS */
+  section {
+    padding: 3rem 2rem;
+    max-width: 960px;
+    margin: 0 auto;
+  }
+  .section-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ibm-blue);
+    margin-bottom: 0.5rem;
+  }
+  .section-title {
+    font-size: 1.6rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 0.5rem;
+  }
+  .section-desc {
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+    max-width: 600px;
+    margin-bottom: 2rem;
+  }
+
+  /* AGENDA TIMELINE */
+  .agenda-track {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    border-left: 2px solid var(--ibm-blue-light);
+    margin-left: 1.5rem;
+  }
+  .agenda-item {
+    display: flex;
+    gap: 1.5rem;
+    position: relative;
+    padding-bottom: 1.5rem;
+  }
+  .agenda-item:last-child { padding-bottom: 0; }
+  .agenda-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--ibm-blue);
+    flex-shrink: 0;
+    margin-top: 0.35rem;
+    margin-left: -6px;
+    box-shadow: 0 0 0 3px var(--ibm-blue-light);
+  }
+  .agenda-dot.highlight { background: var(--orange); box-shadow: 0 0 0 3px var(--orange-light); }
+  .agenda-time {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.78rem;
+    color: var(--text-helper);
+    width: 80px;
+    flex-shrink: 0;
+    padding-top: 0.05rem;
+  }
+  .agenda-content {}
+  .agenda-name {
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: var(--text-primary);
+  }
+  .agenda-note {
+    font-size: 0.82rem;
+    color: var(--text-secondary);
+    margin-top: 0.15rem;
+  }
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    background: var(--orange-light);
+    color: var(--orange);
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 0.15rem 0.6rem;
+    border-radius: 20px;
+    margin-top: 0.35rem;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+  }
+  .badge.blue { background: var(--ibm-blue-light); color: var(--ibm-blue-dark); }
+  .badge.green { background: var(--green-light); color: var(--green); }
+
+  /* ACTIVITY CARDS */
+  .activity-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.25rem;
+    margin-bottom: 2rem;
+  }
+  @media(max-width: 640px) { .activity-grid { grid-template-columns: 1fr; } }
+
+  .activity-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 1.75rem;
+    transition: box-shadow 0.2s, border-color 0.2s;
+    cursor: default;
+  }
+  .activity-card:hover {
+    box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+    border-color: var(--ibm-blue);
+  }
+  .activity-num {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--text-helper);
+    margin-bottom: 0.75rem;
+    letter-spacing: 0.06em;
+  }
+  .activity-icon {
+    font-size: 1.6rem;
+    margin-bottom: 0.75rem;
+  }
+  .activity-title {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 0.4rem;
+  }
+  .activity-desc {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    line-height: 1.55;
+    margin-bottom: 1rem;
+  }
+  .activity-meta {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+  .tag {
+    display: inline-block;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text-secondary);
+    font-size: 0.72rem;
+    font-weight: 500;
+    padding: 0.2rem 0.55rem;
+    border-radius: 2px;
+    letter-spacing: 0.02em;
+  }
+  .tag.blue { background: var(--ibm-blue-light); border-color: transparent; color: var(--ibm-blue-dark); }
+  .tag.purple { background: var(--purple-light); border-color: transparent; color: var(--purple); }
+  .tag.green { background: var(--green-light); border-color: transparent; color: var(--green); }
+
+  /* SCENARIO CARDS */
+  .scenarios-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+  }
+  @media(max-width: 720px) { .scenarios-grid { grid-template-columns: 1fr 1fr; } }
+  @media(max-width: 480px) { .scenarios-grid { grid-template-columns: 1fr; } }
+
+  .scenario-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 1.4rem;
+    position: relative;
+    overflow: hidden;
+    transition: box-shadow 0.2s, transform 0.15s;
+    cursor: default;
+  }
+  .scenario-card:hover {
+    box-shadow: 0 4px 20px rgba(0,0,0,0.09);
+    transform: translateY(-2px);
+  }
+  .scenario-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+  }
+  .scenario-card.c1::before { background: var(--ibm-blue); }
+  .scenario-card.c2::before { background: var(--ibm-cyan); }
+  .scenario-card.c3::before { background: var(--green); }
+  .scenario-card.c4::before { background: var(--orange); }
+  .scenario-card.c5::before { background: var(--purple); }
+  .scenario-card.c6::before { background: var(--ibm-teal); }
+
+  .scenario-type {
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-helper);
+    margin-bottom: 0.4rem;
+  }
+  .scenario-company {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 0.15rem;
+  }
+  .scenario-persona {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    margin-bottom: 0.75rem;
+  }
+  .scenario-agent {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.75rem;
+    font-weight: 500;
+    padding: 0.2rem 0.6rem;
+    border-radius: 20px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text-secondary);
+  }
+
+  /* STEP ACCORDION */
+  .steps-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+  .step-item {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .step-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 1.25rem;
+    cursor: pointer;
+    user-select: none;
+    transition: background 0.15s;
+  }
+  .step-header:hover { background: var(--surface); }
+  .step-num {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--ibm-blue);
+    color: #fff;
+    font-size: 0.75rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-family: 'IBM Plex Mono', monospace;
+  }
+  .step-title {
+    font-weight: 600;
+    font-size: 0.95rem;
+    flex: 1;
+  }
+  .step-chevron {
+    font-size: 0.75rem;
+    color: var(--text-helper);
+    transition: transform 0.2s;
+  }
+  .step-item.open .step-chevron { transform: rotate(90deg); }
+  .step-body {
+    display: none;
+    padding: 0 1.25rem 1.25rem 3.75rem;
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+    line-height: 1.65;
+    border-top: 1px solid var(--border);
+  }
+  .step-item.open .step-body { display: block; }
+  .step-body p { margin-bottom: 0.75rem; }
+  .step-body ul { padding-left: 1.2rem; }
+  .step-body li { margin-bottom: 0.35rem; }
+  .step-body strong { color: var(--text-primary); }
+  .example-box {
+    background: var(--surface);
+    border-left: 3px solid var(--ibm-blue);
+    padding: 0.75rem 1rem;
+    border-radius: 0 4px 4px 0;
+    margin-top: 0.75rem;
+    font-size: 0.83rem;
+  }
+  .example-box .label {
+    font-weight: 700;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--ibm-blue);
+    margin-bottom: 0.35rem;
+  }
+
+  /* CHECKLIST */
+  .checklist {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-top: 1rem;
+  }
+  .check-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 0.75rem 1rem;
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+  }
+  .check-box {
+    width: 18px;
+    height: 18px;
+    border: 2px solid var(--border);
+    border-radius: 2px;
+    flex-shrink: 0;
+    margin-top: 1px;
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.15s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.65rem;
+    color: #fff;
+  }
+  .check-box.checked {
+    background: var(--green);
+    border-color: var(--green);
+  }
+
+  /* BOB MODES */
+  .modes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 0.9rem;
+  }
+  .mode-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 1.2rem;
+  }
+  .mode-icon {
+    font-size: 1.3rem;
+    margin-bottom: 0.5rem;
+  }
+  .mode-name {
+    font-weight: 700;
+    font-size: 0.9rem;
+    margin-bottom: 0.2rem;
+    color: var(--text-primary);
+  }
+  .mode-desc {
+    font-size: 0.78rem;
+    color: var(--text-secondary);
+    line-height: 1.5;
+  }
+
+  /* DIVIDER */
+  .divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 0 2rem;
+  }
+
+  /* FOOTER */
+  footer {
+    background: #161616;
+    color: rgba(255,255,255,0.6);
+    padding: 2rem;
+    text-align: center;
+    font-size: 0.8rem;
+    margin-top: 2rem;
+  }
+  footer strong { color: #fff; }
+
+  /* PROMPT BOX */
+  .prompt-box {
+    background: #161616;
+    border-radius: 4px;
+    padding: 1rem 1.25rem;
+    margin: 1rem 0;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.8rem;
+    color: #a8c7fa;
+    line-height: 1.7;
+    position: relative;
+  }
+  .prompt-box::before {
+    content: 'Sample Prompt';
+    display: block;
+    color: rgba(255,255,255,0.35);
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 0.5rem;
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-weight: 600;
+  }
+
+  /* FLOW */
+  .flow {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    flex-wrap: wrap;
+    margin: 1.5rem 0;
+  }
+  .flow-step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.35rem;
+    text-align: center;
+    min-width: 100px;
+    padding: 0.75rem;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+  }
+  .flow-icon { font-size: 1.4rem; }
+  .flow-label { font-size: 0.75rem; font-weight: 600; color: var(--text-primary); }
+  .flow-sub { font-size: 0.68rem; color: var(--text-helper); }
+  .flow-arrow {
+    color: var(--ibm-blue);
+    font-size: 1.1rem;
+    padding: 0 0.5rem;
+    flex-shrink: 0;
+  }
+
+  .tip-box {
+    background: var(--yellow-light);
+    border: 1px solid var(--yellow);
+    border-radius: 4px;
+    padding: 0.9rem 1.1rem;
+    font-size: 0.855rem;
+    color: #4a3600;
+    margin: 1rem 0;
+    display: flex;
+    gap: 0.75rem;
+    align-items: flex-start;
+  }
+  .tip-icon { flex-shrink: 0; font-size: 1rem; margin-top: 0.05rem; }
+
+  /* CERTIFICATE */
+  .cert-section {
+    background: linear-gradient(135deg, #001141 0%, #0043ce 60%, #0f62fe 100%);
+    padding: 4rem 2rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .cert-section::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 50% 0%, rgba(255,255,255,0.07) 0%, transparent 60%);
+  }
+  .cert-wrapper {
+    max-width: 680px;
+    margin: 0 auto;
+    position: relative;
+  }
+  .cert-eyebrow {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.5);
+    margin-bottom: 0.75rem;
+  }
+  .cert-headline {
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    font-weight: 300;
+    color: #fff;
+    line-height: 1.2;
+    margin-bottom: 0.5rem;
+  }
+  .cert-headline strong { font-weight: 700; color: var(--yellow); }
+  .cert-sub {
+    font-size: 0.95rem;
+    color: rgba(255,255,255,0.65);
+    margin-bottom: 2.5rem;
+  }
+  .cert-name-area {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 4px;
+    padding: 1.25rem 1.5rem;
+    margin-bottom: 2rem;
+    text-align: left;
+  }
+  .cert-name-label {
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.45);
+    margin-bottom: 0.5rem;
+    font-family: 'IBM Plex Mono', monospace;
+  }
+  .cert-name-input {
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid rgba(255,255,255,0.3);
+    color: #fff;
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-size: 1.2rem;
+    font-weight: 300;
+    width: 100%;
+    padding: 0.4rem 0;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .cert-name-input::placeholder { color: rgba(255,255,255,0.25); }
+  .cert-name-input:focus { border-color: var(--yellow); }
+
+  .cert-print-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    background: var(--yellow);
+    color: #161616;
+    font-weight: 700;
+    font-size: 0.9rem;
+    padding: 0.85rem 2rem;
+    border: none;
+    border-radius: 2px;
+    cursor: pointer;
+    letter-spacing: 0.02em;
+    transition: background 0.15s, transform 0.1s;
+  }
+  .cert-print-btn:hover { background: #f5c800; transform: translateY(-1px); }
+  .cert-print-btn:active { transform: translateY(0); }
+
+  /* PRINT CERTIFICATE */
+  @media print {
+    body > *:not(#print-cert) { display: none !important; }
+    #print-cert { display: flex !important; }
+    @page { size: landscape; margin: 0; }
+  }
+
+  #print-cert {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: #fff;
+    align-items: center;
+    justify-content: center;
+  }
+  .cert-doc {
+    width: 100%;
+    max-width: 960px;
+    padding: 3.5rem 4rem;
+    background: #fff;
+    position: relative;
+    font-family: 'IBM Plex Sans', sans-serif;
+  }
+  .cert-doc-border {
+    position: absolute;
+    inset: 1.25rem;
+    border: 2px solid #0f62fe;
+    pointer-events: none;
+  }
+  .cert-doc-border::before {
+    content: '';
+    position: absolute;
+    inset: 6px;
+    border: 1px solid #d0e2ff;
+  }
+  .cert-doc-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 2.5rem;
+  }
+  .cert-doc-logo {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #0f62fe;
+    letter-spacing: 0.1em;
+  }
+  .cert-doc-date {
+    font-size: 0.78rem;
+    color: #6f6f6f;
+    font-family: 'IBM Plex Mono', monospace;
+  }
+  .cert-doc-trophy {
+    text-align: center;
+    font-size: 3rem;
+    margin-bottom: 1rem;
+  }
+  .cert-doc-title {
+    text-align: center;
+    font-size: 0.75rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #6f6f6f;
+    margin-bottom: 0.5rem;
+  }
+  .cert-doc-headline {
+    text-align: center;
+    font-size: 2.4rem;
+    font-weight: 300;
+    color: #161616;
+    margin-bottom: 0.25rem;
+    line-height: 1.2;
+  }
+  .cert-doc-headline em {
+    font-style: italic;
+    color: #0f62fe;
+    font-weight: 600;
+  }
+  .cert-doc-name {
+    text-align: center;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #161616;
+    border-bottom: 2px solid #0f62fe;
+    display: inline-block;
+    padding-bottom: 0.25rem;
+    margin: 1rem auto 0.5rem;
+    min-width: 300px;
+  }
+  .cert-doc-name-wrap { text-align: center; }
+  .cert-doc-desc {
+    text-align: center;
+    font-size: 0.9rem;
+    color: #525252;
+    max-width: 520px;
+    margin: 0.75rem auto 2rem;
+    line-height: 1.6;
+  }
+  .cert-doc-accomplishments {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.75rem;
+    margin-bottom: 2rem;
+  }
+  .cert-doc-acc {
+    border: 1px solid #e0e0e0;
+    border-radius: 4px;
+    padding: 0.75rem 1rem;
+    display: flex;
+    gap: 0.6rem;
+    align-items: flex-start;
+  }
+  .cert-doc-acc-icon { font-size: 1.1rem; flex-shrink: 0; }
+  .cert-doc-acc-text { font-size: 0.78rem; color: #525252; line-height: 1.4; }
+  .cert-doc-acc-text strong { display: block; color: #161616; font-size: 0.82rem; margin-bottom: 0.1rem; }
+  .cert-doc-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-top: 1.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid #e0e0e0;
+  }
+  .cert-doc-sig { font-size: 0.75rem; color: #6f6f6f; }
+  .cert-doc-sig strong { display: block; color: #161616; font-size: 0.85rem; margin-bottom: 0.1rem; }
+  .cert-doc-badge {
+    background: #0f62fe;
+    color: #fff;
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 0.4rem 1rem;
+    border-radius: 20px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .reveal { opacity: 0; transform: translateY(16px); transition: opacity 0.4s, transform 0.4s; }
+  .reveal.visible { opacity: 1; transform: none; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-brand" href="#">#IngramBOBathon</a>
+  <ul class="nav-links">
+    <li><a href="#agenda">Agenda</a></li>
+    <li><a href="#scenarios">Scenarios</a></li>
+    <li><a href="#lab1">Lab 1</a></li>
+    <li><a href="#lab2">Lab 2</a></li>
+    <li><a href="#celebrate">🎉 Certificate</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-eyebrow">Workshop Guide · #IngramBOBathon</div>
+    <h1>From client challenge<br>to <strong>live demo.</strong></h1>
+    <p class="hero-sub">In this hands-on workshop, you'll go from a client scenario to a professional demo website — using watsonx Orchestrate and IBM BOB. No coding required.</p>
+    <div class="hero-stats">
+      <div class="hero-stat"><span class="hero-stat-num">3 hrs</span><span class="hero-stat-label">Total Workshop</span></div>
+      <div class="hero-stat"><span class="hero-stat-num">2 hrs</span><span class="hero-stat-label">Hands-On Building</span></div>
+      <div class="hero-stat"><span class="hero-stat-num">5</span><span class="hero-stat-label">Client Scenarios</span></div>
+      <div class="hero-stat"><span class="hero-stat-num">0</span><span class="hero-stat-label">Lines of Code</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- AGENDA -->
+<section id="agenda" class="reveal">
+  <div class="section-label">Schedule</div>
+  <div class="section-title">Workshop Agenda</div>
+  <p class="section-desc">Three hours, two hands-on activities, one complete demo ready to present to clients.</p>
+
+  <div class="agenda-track">
+    <div class="agenda-item">
+      <div class="agenda-dot"></div>
+      <div class="agenda-time">9:00 – 9:05</div>
+      <div class="agenda-content">
+        <div class="agenda-name">Welcome & Objectives</div>
+        <div class="agenda-note">Overview of the day, what you'll build, and why it matters.</div>
+      </div>
+    </div>
+    <div class="agenda-item">
+      <div class="agenda-dot"></div>
+      <div class="agenda-time">9:05 – 9:25</div>
+      <div class="agenda-content">
+        <div class="agenda-name">watsonx Orchestrate Overview</div>
+        <div class="agenda-note">AI agent architecture, use cases, and business value.</div>
+      </div>
+    </div>
+    <div class="agenda-item">
+      <div class="agenda-dot highlight"></div>
+      <div class="agenda-time">9:25 – 10:25</div>
+      <div class="agenda-content">
+        <div class="agenda-name">Activity 1 — WxO Demo Lab</div>
+        <div class="agenda-note">Design your AI agent solution for a real client scenario.</div>
+        <div class="badge">⚡ Hands-On</div>
+      </div>
+    </div>
+    <div class="agenda-item">
+      <div class="agenda-dot"></div>
+      <div class="agenda-time">10:25 – 10:35</div>
+      <div class="agenda-content">
+        <div class="agenda-name">Break</div>
+      </div>
+    </div>
+    <div class="agenda-item">
+      <div class="agenda-dot"></div>
+      <div class="agenda-time">10:35 – 10:55</div>
+      <div class="agenda-content">
+        <div class="agenda-name">IBM BOB Overview</div>
+        <div class="agenda-note">BOB's modes, natural language development, and rapid prototyping.</div>
+      </div>
+    </div>
+    <div class="agenda-item">
+      <div class="agenda-dot highlight"></div>
+      <div class="agenda-time">10:55 – 11:55</div>
+      <div class="agenda-content">
+        <div class="agenda-name">Activity 2 — IBM BOB Demo Build</div>
+        <div class="agenda-note">Turn your WxO design into a live, interactive demo website.</div>
+        <div class="badge">⚡ Hands-On</div>
+      </div>
+    </div>
+    <div class="agenda-item">
+      <div class="agenda-dot"></div>
+      <div class="agenda-time">11:55 – 12:00</div>
+      <div class="agenda-content">
+        <div class="agenda-name">Wrap Up & Q&A</div>
+        <div class="agenda-note">Key takeaways, next steps, and resources.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ACTIVITIES OVERVIEW -->
+<section id="activities" class="reveal">
+  <div class="section-label">Two Activities</div>
+  <div class="section-title">Your Learning Path</div>
+  <p class="section-desc">Each activity builds on the last. Strategy first, then execution.</p>
+
+  <div class="activity-grid">
+    <div class="activity-card">
+      <div class="activity-num">Activity 01 · 60 min</div>
+      <div class="activity-icon">🧩</div>
+      <div class="activity-title">WxO Strategic Design</div>
+      <div class="activity-desc">Work through a 5-step process to design an AI agent solution for your chosen client. You'll define the mission, identify users, choose an architecture, and plan the rollout — no tools required.</div>
+      <div class="activity-meta">
+        <span class="tag blue">watsonx Orchestrate</span>
+        <span class="tag">Agent Design</span>
+        <span class="tag">Strategy</span>
+      </div>
+    </div>
+    <div class="activity-card">
+      <div class="activity-num">Activity 02 · 60 min</div>
+      <div class="activity-icon">🚀</div>
+      <div class="activity-title">IBM BOB Demo Build</div>
+      <div class="activity-desc">Take your WxO design and turn it into a professional demo website using IBM BOB — through natural conversation. No HTML, no CSS, no code. Just describe what you want and BOB builds it.</div>
+      <div class="activity-meta">
+        <span class="tag purple">IBM BOB</span>
+        <span class="tag">Demo Website</span>
+        <span class="tag">No Code</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="flow">
+    <div class="flow-step"><div class="flow-icon">📋</div><div class="flow-label">Client Scenario</div><div class="flow-sub">Pick one of 6</div></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step"><div class="flow-icon">🧩</div><div class="flow-label">WxO Design</div><div class="flow-sub">Activity 1</div></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step"><div class="flow-icon">📄</div><div class="flow-label">Design Doc</div><div class="flow-sub">Your blueprint</div></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step"><div class="flow-icon">🤖</div><div class="flow-label">BOB Builds</div><div class="flow-sub">Activity 2</div></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step"><div class="flow-icon">🌐</div><div class="flow-label">Live Demo</div><div class="flow-sub">Present it</div></div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- SCENARIOS -->
+<section id="scenarios" class="reveal">
+  <div class="section-label">Step 1 — Choose Your Scenario</div>
+  <div class="section-title">Client Briefings</div>
+  <p class="section-desc">Pick one of these five clients. Each has a distinct challenge, persona, and tech stack. Your agent will be designed specifically for your chosen client.</p>
+
+  <div class="scenarios-grid">
+    <div class="scenario-card c1">
+      <div class="scenario-type">HR Transformation</div>
+      <div class="scenario-company">Omega Mart</div>
+      <div class="scenario-persona">Sarah Chen · VP of Human Resources</div>
+      <p style="font-size:0.8rem;color:var(--text-secondary);margin-bottom:0.75rem;">20,000 global employees. 120,000 HR contacts/year. ServiceNow + Workday stack. Needs self-service adoption and cost reduction.</p>
+      <div class="scenario-agent">🤖 AskHR</div>
+    </div>
+    <div class="scenario-card c2">
+      <div class="scenario-type">IT & Customer Experience</div>
+      <div class="scenario-company">Seattle Grace Hospital</div>
+      <div class="scenario-persona">Marcus Reid · VP of IT & Digital Ops</div>
+      <p style="font-size:0.8rem;color:var(--text-secondary);margin-bottom:0.75rem;">10,000 employees. 250,000 contacts/year. Genesys + Salesforce + ServiceNow. Dual mandate: cut costs, raise experience.</p>
+      <div class="scenario-agent">🤖 AskIT</div>
+    </div>
+    <div class="scenario-card c3">
+      <div class="scenario-type">Sales Productivity</div>
+      <div class="scenario-company">iniTECH, Inc.</div>
+      <div class="scenario-persona">Jordan Pierce · VP of Sales</div>
+      <p style="font-size:0.8rem;color:var(--text-secondary);margin-bottom:0.75rem;">50-person B2B sales team. Salesforce + Outreach + HubSpot. Needs 10% win rate lift and 30% reduction in manual tasks.</p>
+      <div class="scenario-agent">🤖 AskSales</div>
+    </div>
+    <div class="scenario-card c4">
+      <div class="scenario-type">Procurement Transformation</div>
+      <div class="scenario-company">Amce Corporation</div>
+      <div class="scenario-persona">Aisha Lawson · Chief Procurement Officer</div>
+      <p style="font-size:0.8rem;color:var(--text-secondary);margin-bottom:0.75rem;">30-person team. 2,000 suppliers. Oracle ERP + ServiceNow + CLM. Biggest bottleneck: manual intake triage and contracting delays.</p>
+      <div class="scenario-agent">🤖 AskProcurement</div>
+    </div>
+    <div class="scenario-card c5">
+      <div class="scenario-type">Marketing Transformation</div>
+      <div class="scenario-company">Globex Corporation</div>
+      <div class="scenario-persona">Dana Voss · Chief Marketing Officer</div>
+      <p style="font-size:0.8rem;color:var(--text-secondary);margin-bottom:0.75rem;">Global manufacturer. Salesforce + Power BI. Manual content production at scale — needs AI to draft briefs, generate content, surface insights.</p>
+      <div class="scenario-agent">🤖 AskMarketing</div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- LAB 1: WXO -->
+<section id="lab1" class="reveal">
+  <div class="section-label">Activity 1 · 60 Minutes</div>
+  <div class="section-title">WxO Demo — Strategic Agent Design</div>
+  <p class="section-desc">Work through each of the five steps below to design your AI agent solution. Expand any step for full instructions and examples.</p>
+
+  <div class="tip-box">
+    <span class="tip-icon">💡</span>
+    <span>You'll work through 5 phases inside the WxO demo tool. Each phase builds on the last — complete them in order. The progress bar at the top of the tool tracks where you are.</span>
+  </div>
+
+  <!-- Phase progress bar -->
+  <div style="display:flex;gap:0;margin-bottom:2rem;border:1px solid var(--border);border-radius:4px;overflow:hidden;background:#fff;">
+    <div style="flex:1;padding:0.6rem 0.75rem;background:#0f62fe;color:#fff;font-size:0.72rem;font-weight:700;text-align:center;border-right:1px solid rgba(255,255,255,0.2);">01<br><span style="font-weight:400;opacity:0.85;">Your Mission</span></div>
+    <div style="flex:1;padding:0.6rem 0.75rem;background:#1a3a5c;color:rgba(255,255,255,0.7);font-size:0.72rem;font-weight:700;text-align:center;border-right:1px solid rgba(255,255,255,0.1);">02<br><span style="font-weight:400;">Define Your User</span></div>
+    <div style="flex:1;padding:0.6rem 0.75rem;background:#1a3a5c;color:rgba(255,255,255,0.7);font-size:0.72rem;font-weight:700;text-align:center;border-right:1px solid rgba(255,255,255,0.1);">03<br><span style="font-weight:400;">Agent Identity</span></div>
+    <div style="flex:1;padding:0.6rem 0.75rem;background:#1a3a5c;color:rgba(255,255,255,0.7);font-size:0.72rem;font-weight:700;text-align:center;border-right:1px solid rgba(255,255,255,0.1);">04<br><span style="font-weight:400;">Build Your Agent</span></div>
+    <div style="flex:1;padding:0.6rem 0.75rem;background:#1a3a5c;color:rgba(255,255,255,0.7);font-size:0.72rem;font-weight:700;text-align:center;">05<br><span style="font-weight:400;">Test & Deploy</span></div>
+  </div>
+
+  <div class="steps-list">
+    <div class="step-item open">
+      <div class="step-header" onclick="toggleStep(this)">
+        <div class="step-num">1</div>
+        <div class="step-title">Track Selection — Choose Your Agent Domain</div>
+        <div class="step-chevron">▶</div>
+      </div>
+      <div class="step-body">
+        <p>The tool opens on a <strong>track selection screen</strong>. Pick the domain that matches your client scenario — this sets the context for everything that follows.</p>
+        <ul>
+          <li><strong>hr.agent</strong> — Employee self-service, onboarding, benefits, policy support (Omega Mart)</li>
+          <li><strong>it.agent</strong> — Access resets, software requests, diagnostics, escalation triage (Seattle Grace)</li>
+          <li><strong>sales.agent</strong> — Lead qualification, account research, outreach, CRM updates (iniTECH)</li>
+          <li><strong>procurement.agent</strong> — Vendor lookup, PO creation, spend analysis, approvals (Amce)</li>
+          <li><strong>marketing.agent</strong> — Campaign briefs, content drafts, performance review, audience insight (Globex)</li>
+        </ul>
+        <div class="example-box">
+          <div class="label">What you'll see</div>
+          Five dark cards, each labelled with a number (01–05) and agent type. Click <strong>BEGIN TRACK →</strong> on your chosen card to proceed.
+        </div>
+      </div>
+    </div>
+
+    <div class="step-item">
+      <div class="step-header" onclick="toggleStep(this)">
+        <div class="step-num">2</div>
+        <div class="step-title">Phase 01 — Your Mission</div>
+        <div class="step-chevron">▶</div>
+      </div>
+      <div class="step-body">
+        <p>The tool presents a pre-written <strong>mission statement</strong> for your chosen agent domain. Read it carefully — this is what your agent is designed to accomplish.</p>
+        <p>Below the mission you'll see five evaluation criteria the tool uses to assess your agent design:</p>
+        <ul>
+          <li><strong>Business impact</strong> — Does it move the needle?</li>
+          <li><strong>Use case strength</strong> — Is the problem real?</li>
+          <li><strong>Agent design</strong> — Is the architecture sound?</li>
+          <li><strong>Originality</strong> — Does it stand out?</li>
+          <li><strong>Export readiness</strong> — Can you keep building from the YAML?</li>
+        </ul>
+        <div class="example-box">
+          <div class="label">HR Agent Example</div>
+          "Build an HR agent that empowers employees to self-serve benefits questions, PTO requests, policy lookups, and onboarding tasks — without ever waiting on a human queue."
+        </div>
+        <p style="margin-top:0.75rem;">When you're ready, click <strong>Next: Define your user →</strong> at the bottom right.</p>
+      </div>
+    </div>
+
+    <div class="step-item">
+      <div class="step-header" onclick="toggleStep(this)">
+        <div class="step-num">3</div>
+        <div class="step-title">Phase 02 — Define Your User</div>
+        <div class="step-chevron">▶</div>
+      </div>
+      <div class="step-body">
+        <p>This phase asks you to define the <strong>persona</strong> who will be using this agent. Think of it as building a user profile the agent will lean on in every conversation.</p>
+        <p>You'll fill in three sections:</p>
+        <ul>
+          <li><strong>Subject of Record</strong> — Full name and work email of your test user persona</li>
+          <li><strong>Context Variables</strong> — Key facts about this user sent to the agent on every chat (e.g. Role = Manager, Department = Sales). These let the agent personalize responses automatically.</li>
+          <li><strong>A Day in Their Life</strong> — A short narrative (up to 600 chars) describing the user's typical day and how the agent fits into it</li>
+        </ul>
+        <div class="example-box">
+          <div class="label">Context Variable Example</div>
+          Key: <strong>Role</strong> · Value: <strong>People Manager</strong><br>
+          Result: Every conversation is framed for a manager — approval workflows, headcount limits, etc. — without the user having to say so.
+        </div>
+        <p style="margin-top:0.75rem;">Pull details from the <strong>"The Persona"</strong> section of your client scenario for inspiration.</p>
+      </div>
+    </div>
+
+    <div class="step-item">
+      <div class="step-header" onclick="toggleStep(this)">
+        <div class="step-num">4</div>
+        <div class="step-title">Phase 03 — Agent Identity</div>
+        <div class="step-chevron">▶</div>
+      </div>
+      <div class="step-body">
+        <p>Give your agent a <strong>name, description, and avatar color</strong>. The description is the most important field here — it's not what your agent says to users; it's how the orchestration layer decides <em>when</em> to call your agent.</p>
+        <p>The tool gives you guidance on writing a good description:</p>
+        <ul>
+          <li>Be specific about scope — what it handles and what it doesn't</li>
+          <li>Good: <em>"Answers HR questions about benefits, PTO, and policy lookups for US employees. Does not handle payroll disputes."</em></li>
+          <li>Vague: <em>"HR Agent."</em></li>
+        </ul>
+        <p>Then pick an <strong>accent color</strong> for the agent avatar from the color palette shown.</p>
+        <div class="example-box">
+          <div class="label">Why the description matters</div>
+          In watsonx Orchestrate, an orchestration layer reads every agent's description to route requests to the right agent. A precise description = your agent gets called at the right moment, for the right person.
+        </div>
+      </div>
+    </div>
+
+    <div class="step-item">
+      <div class="step-header" onclick="toggleStep(this)">
+        <div class="step-num">5</div>
+        <div class="step-title">Phase 04 — Build Your Agent</div>
+        <div class="step-chevron">▶</div>
+      </div>
+      <div class="step-body">
+        <p>This is the core build phase. You'll compose two things that define your agent's behavior:</p>
+        <p><strong>01 — Write the Agent's Instructions</strong><br>
+        These are private to the agent — users never see them. They shape how the agent reasons, responds, and escalates. The tool provides best-practice prompts to help, covering:</p>
+        <ul>
+          <li>Define tone</li>
+          <li>Handle errors</li>
+          <li>Guide tool use</li>
+          <li>Stay focused</li>
+        </ul>
+        <p><strong>02 — Equip the Agent with Tools</strong><br>
+        Tools are the only actions your agent can perform. The tool will show pre-built tools relevant to your domain (e.g. for HR: calculate proposed salary for a promotion, cancel a time-off request, check current learning hours). Select the tools that match your client's use case.</p>
+        <div class="example-box">
+          <div class="label">Key distinction</div>
+          Instructions tell the agent <em>how to think</em>. Tools tell the agent <em>what it can do</em>. An agent with great instructions but no tools can only talk. An agent with tools but vague instructions will use them unpredictably.
+        </div>
+      </div>
+    </div>
+
+    <div class="step-item">
+      <div class="step-header" onclick="toggleStep(this)">
+        <div class="step-num">6</div>
+        <div class="step-title">Phase 05 — Test & Deploy</div>
+        <div class="step-chevron">▶</div>
+      </div>
+      <div class="step-body">
+        <p>The final phase is a <strong>flight check before launch</strong>. The screen shows your full agent design on the left (every field is editable) and a live test console on the right.</p>
+        <p>Your deployment checklist in the tool:</p>
+        <ul>
+          <li><strong>Identity Dossier</strong> — Agent name and description</li>
+          <li><strong>Persona Context</strong> — Context variables filled</li>
+          <li><strong>Behavioral Manual</strong> — Instructions written</li>
+          <li><strong>Equipped Tools</strong> — Tools selected</li>
+          <li><strong>Welcome Experience</strong> — Quick starts defined</li>
+        </ul>
+        <p>Click <strong>Redeploy</strong> to bring your agent online, then chat with it in the console to test it. When satisfied, click <strong>Finish agent build →</strong>.</p>
+        <div class="example-box">
+          <div class="label">Pro tip</div>
+          Review all dossier sections on the left before redeploying. Any edits you make after deploying show an "Unsaved" status — redeploy again to make sure your export uses the latest version.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div style="margin-top:2rem;">
+    <div class="section-label" style="margin-bottom:1rem;">Readiness Checklist — Before Moving to Activity 2</div>
+    <div class="checklist" id="checklist1">
+      <div class="check-item"><div class="check-box" onclick="toggleCheck(this)"></div><span>I selected a domain track (hr.agent, it.agent, etc.)</span></div>
+      <div class="check-item"><div class="check-box" onclick="toggleCheck(this)"></div><span>I reviewed the mission statement and evaluation criteria</span></div>
+      <div class="check-item"><div class="check-box" onclick="toggleCheck(this)"></div><span>I defined my user persona with name, context variables, and a day-in-their-life</span></div>
+      <div class="check-item"><div class="check-box" onclick="toggleCheck(this)"></div><span>I gave my agent a name, a precise description, and an avatar color</span></div>
+      <div class="check-item"><div class="check-box" onclick="toggleCheck(this)"></div><span>I wrote the agent's instructions and equipped it with tools</span></div>
+      <div class="check-item"><div class="check-box" onclick="toggleCheck(this)"></div><span>I deployed and tested my agent in the live console</span></div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- LAB 2: BOB -->
+<section id="lab2" class="reveal">
+  <div class="section-label">Activity 2 · 60 Minutes</div>
+  <div class="section-title">IBM BOB — Build Your Demo Website</div>
+  <p class="section-desc">Take your WxO design and turn it into a professional demo website through natural conversation with IBM BOB. No coding required.</p>
+
+  <div class="tip-box">
+    <span class="tip-icon">💡</span>
+    <span>The more context you give BOB upfront, the better the first result. Screenshot your WxO design or describe your scenario clearly when you start.</span>
+  </div>
+
+  <div class="steps-list">
+    <div class="step-item open">
+      <div class="step-header" onclick="toggleStep(this)">
+        <div class="step-num">1</div>
+        <div class="step-title">Give BOB Context About Your Scenario</div>
+        <div class="step-chevron">▶</div>
+      </div>
+      <div class="step-body">
+        <p>Start in <strong>Plan Mode</strong> or <strong>Code Mode</strong>. You have three ways to provide context:</p>
+        <ul>
+          <li><strong>Option A:</strong> Upload a screenshot of your completed WxO design</li>
+          <li><strong>Option B:</strong> Drag the Client Briefing document into the chat</li>
+          <li><strong>Option C:</strong> Describe your scenario in your own words</li>
+        </ul>
+        <div class="prompt-box">I just completed the WxO design for [scenario name]. I want to build a professional demo website that showcases this AI agent solution for the client. Here are my design decisions: [paste your notes]</div>
+      </div>
+    </div>
+
+    <div class="step-item">
+      <div class="step-header" onclick="toggleStep(this)">
+        <div class="step-num">2</div>
+        <div class="step-title">Define Your Website Structure</div>
+        <div class="step-chevron">▶</div>
+      </div>
+      <div class="step-body">
+        <p>Tell BOB what sections your demo site needs. Recommend including:</p>
+        <ul>
+          <li><strong>Hero Section</strong> — Client challenge and solution overview</li>
+          <li><strong>Client Profile</strong> — Company details, industry, size</li>
+          <li><strong>Key Challenges</strong> — The pain points you're addressing</li>
+          <li><strong>Solution Overview</strong> — How your agent solves their problems</li>
+          <li><strong>Features & Capabilities</strong> — Interactive cards</li>
+          <li><strong>Integration Points</strong> — Systems and platforms</li>
+          <li><strong>Expected Outcomes</strong> — ROI, metrics, business impact</li>
+          <li><strong>Next Steps</strong> — Call-to-action</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="step-item">
+      <div class="step-header" onclick="toggleStep(this)">
+        <div class="step-num">3</div>
+        <div class="step-title">Build Conversationally</div>
+        <div class="step-chevron">▶</div>
+      </div>
+      <div class="step-body">
+        <p>Use <strong>Code Mode</strong> for building. Work section by section:</p>
+        <div class="prompt-box">Start with a hero section that highlights [client name] and their main challenge of [challenge].<br><br>Now add a section showing their key pain points with icons and brief descriptions.<br><br>Make the solution features interactive cards that expand when clicked.</div>
+        <p>Iterate as you go. "This section needs more emphasis." "Can you make that bigger?" "Use their brand colors." BOB responds to plain language — you don't need technical terms.</p>
+      </div>
+    </div>
+
+    <div class="step-item">
+      <div class="step-header" onclick="toggleStep(this)">
+        <div class="step-num">4</div>
+        <div class="step-title">Polish & Go Mobile-Responsive</div>
+        <div class="step-chevron">▶</div>
+      </div>
+      <div class="step-body">
+        <p>Once the structure is in place, refine with:</p>
+        <div class="prompt-box">Make it look professional and modern. Use smooth animations and transitions. Make it fully mobile-responsive. Add hover effects to the feature cards.</div>
+        <p>Switch to <strong>Advanced Mode</strong> if you want to preview the website live in a browser.</p>
+      </div>
+    </div>
+
+    <div class="step-item">
+      <div class="step-header" onclick="toggleStep(this)">
+        <div class="step-num">5</div>
+        <div class="step-title">Deploy & Share</div>
+        <div class="step-chevron">▶</div>
+      </div>
+      <div class="step-body">
+        <p>Deploy to Netlify to get a shareable URL — it's free and takes about 2 minutes:</p>
+        <ol style="padding-left:1.2rem;">
+          <li style="margin-bottom:0.35rem;">Go to <strong>netlify.com</strong> and sign up (free)</li>
+          <li style="margin-bottom:0.35rem;">Drag your project folder onto the Netlify deploy area</li>
+          <li style="margin-bottom:0.35rem;">Get your shareable URL instantly</li>
+        </ol>
+        <p>Or ask BOB: <em>"Guide me through deploying this to Netlify so I can share it with a URL."</em></p>
+      </div>
+    </div>
+  </div>
+
+  <div style="margin-top:2rem;">
+    <div class="section-label" style="margin-bottom:1rem;">Completion Checklist</div>
+    <div class="checklist" id="checklist2">
+      <div class="check-item"><div class="check-box" onclick="toggleCheck(this)"></div><span>My website loads without errors</span></div>
+      <div class="check-item"><div class="check-box" onclick="toggleCheck(this)"></div><span>All required sections are present and styled</span></div>
+      <div class="check-item"><div class="check-box" onclick="toggleCheck(this)"></div><span>Interactive elements work (hover, click)</span></div>
+      <div class="check-item"><div class="check-box" onclick="toggleCheck(this)"></div><span>Mobile view is responsive</span></div>
+      <div class="check-item"><div class="check-box" onclick="toggleCheck(this)"></div><span>I can explain how BOB helped me build it</span></div>
+      <div class="check-item"><div class="check-box" onclick="toggleCheck(this)"></div><span>I'm proud to show this to a client</span></div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- IBM BOB REFERENCE -->
+<section id="bob" class="reveal">
+  <div class="section-label">Reference — IBM BOB</div>
+  <div class="section-title">BOB's Modes</div>
+  <p class="section-desc">BOB has specialized modes. Knowing which to use speeds up your build.</p>
+
+  <div class="modes-grid">
+    <div class="mode-card">
+      <div class="mode-icon">❓</div>
+      <div class="mode-name">Ask Mode</div>
+      <div class="mode-desc">Answers questions. Use when you need to understand something or get design recommendations.</div>
+    </div>
+    <div class="mode-card">
+      <div class="mode-icon">📝</div>
+      <div class="mode-name">Plan Mode</div>
+      <div class="mode-desc">Analyzes requirements and designs your implementation. Use at the start to outline structure.</div>
+    </div>
+    <div class="mode-card">
+      <div class="mode-icon">💻</div>
+      <div class="mode-name">Code Mode</div>
+      <div class="mode-desc">Writes and modifies code. Use this for building — it's the primary mode for the lab.</div>
+    </div>
+    <div class="mode-card">
+      <div class="mode-icon">🛠</div>
+      <div class="mode-name">Advanced Mode</div>
+      <div class="mode-desc">Full development with live browser preview. Use when you want to test your site in real-time.</div>
+    </div>
+    <div class="mode-card">
+      <div class="mode-icon">🔀</div>
+      <div class="mode-name">Orchestrator Mode</div>
+      <div class="mode-desc">Coordinates complex multi-step tasks. Not typically needed for this lab.</div>
+    </div>
+  </div>
+
+  <div style="margin-top:2rem;">
+    <div class="section-label" style="margin-bottom:1rem;">Prompting Tips</div>
+    <div class="steps-list">
+      <div class="step-item">
+        <div class="step-header" onclick="toggleStep(this)">
+          <div class="step-num" style="background:var(--green)">✓</div>
+          <div class="step-title">Be Specific</div>
+          <div class="step-chevron">▶</div>
+        </div>
+        <div class="step-body">
+          <p>Reference the actual numbers and systems from your scenario. Generic requests get generic results.</p>
+          <p>❌ "Make it look better"<br>✅ "Add a subtle drop shadow and increase border-radius to 12px"</p>
+          <p>❌ "Improve efficiency"<br>✅ "Reduce cost-per-contact by 30% by deflecting Tier-1 requests from ServiceNow to the agent"</p>
+        </div>
+      </div>
+      <div class="step-item">
+        <div class="step-header" onclick="toggleStep(this)">
+          <div class="step-num" style="background:var(--green)">✓</div>
+          <div class="step-title">Iterate Gradually</div>
+          <div class="step-chevron">▶</div>
+        </div>
+        <div class="step-body">
+          <p>Build one section at a time. Trying to change everything at once leads to messy results.</p>
+          <p>❌ "Change everything at once"<br>✅ "First update the hero, then we'll work on the feature cards"</p>
+        </div>
+      </div>
+      <div class="step-item">
+        <div class="step-header" onclick="toggleStep(this)">
+          <div class="step-num" style="background:var(--green)">✓</div>
+          <div class="step-title">Troubleshoot with BOB</div>
+          <div class="step-chevron">▶</div>
+        </div>
+        <div class="step-body">
+          <p>If something isn't working, just tell BOB:</p>
+          <ul>
+            <li>"The image isn't displaying — can you help me debug the path?"</li>
+            <li>"The animations aren't working. Can you check the JavaScript?"</li>
+            <li>"The mobile view looks broken. Can you add responsive breakpoints?"</li>
+            <li>"I want to use these specific colors: [list]. Can you update the CSS?"</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- CELEBRATION & CERTIFICATE -->
+<div class="cert-section" id="celebrate">
+  <div class="cert-wrapper">
+    <div class="cert-eyebrow">🎉 Mission Complete</div>
+    <h2 class="cert-headline">You built it.<br><strong>Now celebrate it.</strong></h2>
+    <p class="cert-sub">Enter your name below and print your official #IngramBOBathon certificate of completion.</p>
+
+    <div class="cert-name-area">
+      <div class="cert-name-label">Your Name</div>
+      <input class="cert-name-input" id="participantName" type="text" placeholder="Enter your full name…" />
+    </div>
+
+    <button class="cert-print-btn" onclick="printCertificate()">
+      🏆 Print My Certificate
+    </button>
+  </div>
+</div>
+
+<!-- HIDDEN PRINT CERTIFICATE -->
+<div id="print-cert">
+  <div class="cert-doc">
+    <div class="cert-doc-border"></div>
+    <div class="cert-doc-header">
+      <div class="cert-doc-logo">#INGRAMBOBATHON · JUNE 2026</div>
+      <div class="cert-doc-date" id="cert-date"></div>
+    </div>
+
+    <div class="cert-doc-trophy">🏆</div>
+    <div class="cert-doc-title">Certificate of Achievement</div>
+    <div class="cert-doc-headline">This certifies that</div>
+    <div class="cert-doc-name-wrap">
+      <div class="cert-doc-name" id="cert-name-display">Your Name</div>
+    </div>
+    <p class="cert-doc-desc">
+      has successfully completed the <strong>#IngramBOBathon</strong> — a hands-on workshop transforming a real client scenario into a live AI-powered demo using <strong>watsonx Orchestrate</strong> and <strong>IBM BOB</strong>, without writing a single line of code.
+    </p>
+
+    <div class="cert-doc-accomplishments">
+      <div class="cert-doc-acc">
+        <div class="cert-doc-acc-icon">🧩</div>
+        <div class="cert-doc-acc-text"><strong>Strategic Agent Design</strong>Completed a 5-phase WxO agent build including mission, persona, identity, instructions & tools.</div>
+      </div>
+      <div class="cert-doc-acc">
+        <div class="cert-doc-acc-icon">🤖</div>
+        <div class="cert-doc-acc-text"><strong>watsonx Orchestrate</strong>Designed, configured, deployed, and live-tested an AI agent in watsonx Orchestrate.</div>
+      </div>
+      <div class="cert-doc-acc">
+        <div class="cert-doc-acc-icon">🌐</div>
+        <div class="cert-doc-acc-text"><strong>Demo Website Built</strong>Created a professional client-ready demo website using IBM BOB through natural conversation.</div>
+      </div>
+      <div class="cert-doc-acc">
+        <div class="cert-doc-acc-icon">💬</div>
+        <div class="cert-doc-acc-text"><strong>No-Code Development</strong>Demonstrated AI-powered app creation without writing HTML, CSS, or JavaScript.</div>
+      </div>
+      <div class="cert-doc-acc">
+        <div class="cert-doc-acc-icon">🎯</div>
+        <div class="cert-doc-acc-text"><strong>Client Scenario Mastery</strong>Mapped a real business challenge to an AI solution with ROI metrics and integration points.</div>
+      </div>
+      <div class="cert-doc-acc">
+        <div class="cert-doc-acc-icon">⚡</div>
+        <div class="cert-doc-acc-text"><strong>Rapid Prototyping</strong>Delivered a complete, presentable AI solution in under 2 hours of hands-on work.</div>
+      </div>
+    </div>
+
+    <div class="cert-doc-footer">
+      <div class="cert-doc-sig">
+        <strong>#IngramBOBathon Workshop</strong>
+        watsonx Orchestrate + IBM BOB · June 2026
+      </div>
+      <div class="cert-doc-badge">✓ Completed</div>
+    </div>
+  </div>
+</div>
+
+
+  <strong>#IngramBOBathon</strong> · Workshop Guide · Version 1.0 · June 2026<br>
+  <span style="margin-top:0.4rem;display:block;">watsonx Orchestrate + IBM BOB · From client challenge to live demo in 2 hours.</span>
+</footer>
+
+<script>
+  function toggleStep(header) {
+    const item = header.parentElement;
+    item.classList.toggle('open');
+  }
+
+  function toggleCheck(box) {
+    box.classList.toggle('checked');
+    box.textContent = box.classList.contains('checked') ? '✓' : '';
+  }
+
+  function printCertificate() {
+    const name = document.getElementById('participantName').value.trim() || 'Workshop Participant';
+    document.getElementById('cert-name-display').textContent = name;
+    const now = new Date();
+    document.getElementById('cert-date').textContent = now.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+    const cert = document.getElementById('print-cert');
+    cert.style.display = 'flex';
+    setTimeout(() => {
+      window.print();
+      cert.style.display = 'none';
+    }, 100);
+  }
+
+
+  const reveals = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.08 });
+  reveals.forEach(el => io.observe(el));
+
+  // Smooth nav scroll
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      e.preventDefault();
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+</script>
+</body>
+</html>
